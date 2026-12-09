@@ -150,6 +150,9 @@ select{font:inherit;font-size:.82rem;border:1px solid var(--line);border-radius:
 .chan b{font-size:1.7rem;font-weight:900;letter-spacing:.01em;line-height:1.2;display:block;margin-bottom:2px;background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 @supports not ((background-clip:text) or (-webkit-background-clip:text)){.chan b{background:none;color:var(--ink);-webkit-text-fill-color:currentColor}}
 .chan p{color:var(--muted);margin:6px 0 14px;font-size:.92rem}
+.followstrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:12px 16px}
+.followstrip .fs-label{font-weight:800;font-size:.95rem}
+.followstrip a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;font-size:.92rem;border-radius:999px;padding:8px 16px;border:1.5px solid #a855f7;color:#e9d5ff;background:rgba(168,85,247,.12)}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.9rem}
 footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .totop{position:fixed;right:16px;bottom:16px;z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow)}
@@ -218,6 +221,16 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-con
           <div class="stat" role="listitem"><b id="statGroups">7 nhóm hàng</b><span>lọc theo nhóm chỉ trong 1 chạm</span></div>
         </div>
       </details>
+    </div>
+  </section>
+
+  <section aria-label="Theo dõi shop trên TikTok" style="padding:14px 0 2px">
+    <div class="wrap">
+      <div class="followstrip">
+        <span class="fs-label">Follow shop trên TikTok — mẫu mới mỗi ngày:</span>
+        <a href="https://www.tiktok.com/@giahaostore" target="_blank" rel="noopener">Gia Hào Store ↗</a>
+        <a href="https://www.tiktok.com/@ngocdiepstore250916" target="_blank" rel="noopener">Ngọc Diệp Store ↗</a>
+      </div>
     </div>
   </section>
 
