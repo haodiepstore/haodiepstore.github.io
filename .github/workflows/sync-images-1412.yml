@@ -1,0 +1,70 @@
+name: sync-images-1412
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync 16 products 14-12
+        run: |
+          set -e
+          git mv img/01-gh-kinh-v12-crop.jpg img/p166.jpg
+          git mv img/03-gh-manado-mnd20-crop.jpg img/p167.jpg
+          git mv img/05-gh-giay-udo-crop.jpg img/p168.jpg
+          Q='dr=15582&t=555f072d&ps=933b5bde&shp=7745054a&shcp=9b759fb9&idc=my&from=2001012042'
+          SG='https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg'
+          VA='https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us'
+          dl(){ curl -fsSL -A 'Mozilla/5.0' -o "img/p$1.jpg" "$2/$3~tplv-$4-resize-jpeg:800:800.jpeg?$Q"; }
+          dl 169 "$SG" 5c274115a3ed4c2aab64708e330abb35 aphluv4xwc
+          dl 170 "$VA" 31d760bcbb8f45e7b9f628265a5a9929 o3syd03w52
+          dl 171 "$SG" 00dc6bfa81a6430688651d41888f3215 aphluv4xwc
+          dl 172 "$SG" b09d53740e604fc891714f6185771a4c aphluv4xwc
+          dl 173 "$SG" 913152ac1cfd4f7eae3639ca459247e5 aphluv4xwc
+          dl 174 "$SG" 5b6315c32c1d47faa4f3c6d9532de76c aphluv4xwc
+          dl 175 "$SG" 8301c0b6dc3549e1a56caef722bb7794 aphluv4xwc
+          dl 176 "$VA" f9ffd9d5547444dcbdd4b5172e2b3c34 o3syd03w52
+          dl 177 "$SG" 80e253ad7b5f4043bd29b69ba9f55b11 aphluv4xwc
+          dl 178 "$VA" cf57dab1a5744840a9dc20894ef3a487 o3syd03w52
+          dl 179 "$SG" d84626cace4f4a60a638ea2526a12f91 aphluv4xwc
+          dl 180 "$SG" bcfe404b9c37486f9b584cc5fe7da420 aphluv4xwc
+          dl 181 "$VA" 55b22a4c4bdd46639988065dfaf856d8 o3syd03w52
+          python3 - <<'PY'
+          import pathlib, json
+          for n in range(166,182):
+              d=pathlib.Path(f'img/p{n}.jpg').read_bytes()
+              assert len(d)>3000 and d[:2]==b'\xff\xd8', (n,len(d),d[:10])
+              print(n,len(d))
+          p=pathlib.Path('index.html'); s=p.read_text(encoding='utf-8')
+          items=[
+          {"name":"Kính mắt nam V12 chống UV","id":"1734948467787335046","gender":"nam","group":"Trang sức & Phụ kiện","img":"img/p166.jpg","price":100020,"stock":"in","link":"https://vt.tiktok.com/ZS9aR1vfENheY-yrVsU/","giaGoc":400000,"moTaNgan":"Kính mắt nam V12 chống UV"},
+          {"name":"Dép da nam MANADO quai ngang MND20 nâu đen","id":"1729594739852413440","gender":"nam","group":"Giày & Dép","img":"img/p167.jpg","price":482000,"stock":"in","link":"https://vt.tiktok.com/ZS9aRJ1CHrKCp-x45Ad/","giaGoc":550000,"moTaNgan":"Dép da nam MANADO quai ngang MND20 nâu đen"},
+          {"name":"Giày chạy bộ UDO WD022 đen","id":"1735367996912600467","gender":"nam","group":"Giày & Dép","img":"img/p168.jpg","price":221000,"stock":"in","link":"https://vt.tiktok.com/ZS9aR1EUYqB78-zO6Ia/","giaGoc":886000,"moTaNgan":"Giày chạy bộ UDO WD022 đen"},
+          {"name":"Dép xỏ ngón, dép kẹp cao cấp phối màu COOPER","id":"1732685781408253919","gender":"nam","group":"Giày & Dép","img":"img/p169.jpg","price":15050,"stock":"in","link":"https://vt.tiktok.com/ZS9aRJRebWVFa-zhe9v/","giaGoc":198000,"moTaNgan":"Dép xỏ ngón, dép kẹp cao cấp phối màu COOPER"},
+          {"name":"Dép lái xe nam đế dày 5cm EVA L&Y","id":"1732001980355151043","gender":"nam","group":"Giày & Dép","img":"img/p170.jpg","price":119620,"stock":"in","link":"https://vt.tiktok.com/ZS9aRJ8p8ue1H-pBsjK/","giaGoc":285098,"moTaNgan":"Dép lái xe nam đế dày 5cm EVA L&Y"},
+          {"name":"Dép xăng đan Mirano 8336 đế EVA","id":"1737765242950027173","gender":"nam","group":"Giày & Dép","img":"img/p171.jpg","price":64999,"stock":"in","link":"https://vt.tiktok.com/ZS9aRJFKAFBLt-5DWJN/","giaGoc":380000,"moTaNgan":"Dép xăng đan Mirano 8336 đế EVA"},
+          {"name":"Dép sandal ST405 SHONHOU đế cao 4cm","id":"1732213586708104542","gender":"nam","group":"Giày & Dép","img":"img/p172.jpg","price":152400,"stock":"in","link":"https://vt.tiktok.com/ZS9aRJN87sfwS-90vvo/","giaGoc":398000,"moTaNgan":"Dép sandal ST405 SHONHOU đế cao 4cm"},
+          {"name":"Dép Doctor nam TK 09 quai kẹp da bò TaKiKa","id":"1738315732267533563","gender":"nam","group":"Giày & Dép","img":"img/p173.jpg","price":133000,"stock":"in","link":"https://vt.tiktok.com/ZS9aRJj3ps5E1-41txU/","giaGoc":329000,"moTaNgan":"Dép Doctor nam TK 09 quai kẹp da bò TaKiKa"},
+          {"name":"Dép da bò nam FORTTODAY TD03 chữ H","id":"1733866902563292991","gender":"nam","group":"Giày & Dép","img":"img/p174.jpg","price":233999,"stock":"in","link":"https://vt.tiktok.com/ZS9aRJYrwsmDU-FBDoP/","giaGoc":499000,"moTaNgan":"Dép da bò nam FORTTODAY TD03 chữ H"},
+          {"name":"Dép lê nam quai chéo Hasshoes khâu xuyên đế","id":"1736987341950125505","gender":"nam","group":"Giày & Dép","img":"img/p175.jpg","price":20000,"stock":"in","link":"https://vt.tiktok.com/ZS9aRJ6K8reHW-fqOgM/","giaGoc":249000,"moTaNgan":"Dép lê nam quai chéo Hasshoes khâu xuyên đế"},
+          {"name":"Dép nam LUXURY quai ngang khâu chỉ","id":"1731512114065869671","gender":"nam","group":"Giày & Dép","img":"img/p176.jpg","price":43000,"stock":"in","link":"https://vt.tiktok.com/ZS9aRJkAYxn4H-Z2ToT/","giaGoc":229000,"moTaNgan":"Dép nam LUXURY quai ngang khâu chỉ"},
+          {"name":"Dép nam MWC 7806 quai ngang đế bằng","id":"1737319477770946288","gender":"nam","group":"Giày & Dép","img":"img/p177.jpg","price":110000,"stock":"in","link":"https://vt.tiktok.com/ZS9aRJSmuqqLp-vh8R6/","giaGoc":195000,"moTaNgan":"Dép nam MWC 7806 quai ngang đế bằng"},
+          {"name":"Dép da nam MANADO quai ngang MND30","id":"1730347610622495232","gender":"nam","group":"Giày & Dép","img":"img/p178.jpg","price":465000,"stock":"in","link":"https://vt.tiktok.com/ZS9aRJfJDG1yh-7HKZx/","giaGoc":550000,"moTaNgan":"Dép da nam MANADO quai ngang MND30"},
+          {"name":"Dép MWC 9306 quai ngang cao su đúc","id":"1737779273560721136","gender":"nam","group":"Giày & Dép","img":"img/p179.jpg","price":60000,"stock":"in","link":"https://vt.tiktok.com/ZS9aRJfs9F43j-DPJEy/","giaGoc":145000,"moTaNgan":"Dép MWC 9306 quai ngang cao su đúc"},
+          {"name":"Sandal Biti's Hunter SHIFT nam HEM001900","id":"1735012326053151978","gender":"nam","group":"Giày & Dép","img":"img/p180.jpg","price":363750,"stock":"in","link":"https://vt.tiktok.com/ZS9aRJDwvQP5b-wGgAe/","giaGoc":495000,"moTaNgan":"Sandal Biti's Hunter SHIFT nam HEM001900"},
+          {"name":"Dép GAMBOL Thái Lan quai ngang MS 43114","id":"1729673240743611023","gender":"nam","group":"Giày & Dép","img":"img/p181.jpg","price":165000,"stock":"in","link":"https://vt.tiktok.com/ZS9aRJaRMhcv1-mmcfr/","giaGoc":250000,"moTaNgan":"Dép GAMBOL Thái Lan quai ngang MS 43114"}]
+          assert all(i['id'] not in s for i in items), 'duplicate id'
+          marker='var PRODUCTS = ['
+          assert marker in s
+          ins=',\n'.join(json.dumps(i,ensure_ascii=False) for i in items)+',\n'
+          s=s.replace(marker,marker+'\n'+ins,1)
+          s=s.replace('kiểm tra 13/12/2026','kiểm tra 14/12/2026')
+          p.write_text(s,encoding='utf-8')
+          print('index updated',len(items))
+          PY
+          git config user.name haodiepstore
+          git config user.email haodiepstore@users.noreply.github.com
+          git add img index.html
+          git commit -m 'Sync 16 san pham Gia Hao 14/12: them anh p166-p181, cap nhat index'
+          git push
